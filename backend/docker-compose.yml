@@ -1,0 +1,33 @@
+# Flask API + MySQL. Usage: docker compose up --build
+# Put SECRET_KEY and MYSQL_PASSWORD in backend/.env (see .env.example).
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: campuspass
+      MYSQL_USER: campuspass
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-${MYSQL_PASSWORD}}
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      DATABASE_URL: mysql+pymysql://campuspass:${MYSQL_PASSWORD}@db:3306/campuspass?charset=utf8mb4
+    ports:
+      - "8000:8000"
+
+volumes:
+  mysql_data:

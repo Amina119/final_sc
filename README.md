@@ -21,16 +21,21 @@ platform keystore (`flutter_secure_storage`).
 
 | File | ENV | BASE_URL | USE_MOCK |
 |---|---|---|---|
-| `config/dev.json`  | `dev`  | dev server  | `true`  (mock data) |
-| `config/prod.json` | `prod` | prod server | `false` (real API) |
+| `config/dev.json`   | `dev`  | dev server  | `true`  (mock data) |
+| `config/local.json` | `dev`  | `http://127.0.0.1:5000` (local Flask) | `false` (real API) |
+| `config/prod.json`  | `prod` | prod server | `false` (real API) |
 
-The app calls `{BASE_URL}/api/v1/...`. Edit `BASE_URL` (HTTPS only) to point to your
-Flask server, and set `USE_MOCK` to `"false"` to use it.
+The app calls `{BASE_URL}/api/v1/...`. The Flask backend lives in [`backend/`](backend/)
+(see [backend/README.md](backend/README.md) to run it). Edit `BASE_URL` (HTTPS for
+release builds) to point to your Flask server, and set `USE_MOCK` to `"false"` to use it.
 
 ```bash
 # Mock data (no backend needed) – also the default when no file is given
 flutter run
 flutter run --dart-define-from-file=config/dev.json
+
+# Local Flask backend (desktop / web; Android emulator: BASE_URL http://10.0.2.2:5000)
+flutter run -d windows --dart-define-from-file=config/local.json
 
 # Real API
 flutter run --dart-define-from-file=config/prod.json
