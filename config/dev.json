@@ -1,0 +1,5 @@
+{
+  "ENV": "dev",
+  "BASE_URL": "https://dev-api.campuspass.example",
+  "USE_MOCK": "true"
+}

@@ -1,0 +1,5 @@
+{
+  "ENV": "prod",
+  "BASE_URL": "https://api.campuspass.example",
+  "USE_MOCK": "false"
+}
